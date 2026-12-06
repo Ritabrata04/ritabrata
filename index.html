@@ -217,6 +217,8 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
   border:1px solid var(--line); border-radius:7px; padding:4px 10px; background:var(--paper);
   transition:all .15s ease;
 }
+.badge.soon{opacity:.45; cursor:default; border-style:dashed;}
+.badge.soon:hover{color:var(--ink-soft); border-color:var(--line); transform:none;}
 .badge:hover{color:var(--accent); border-color:var(--accent); text-decoration:none; transform:translateY(-1px);}
 
 /* ---------- Experience ---------- */
@@ -373,6 +375,16 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
       <div class="yr">2026</div>
 
       <div class="news-item" data-year="2026">
+      <div class="news-date">Nov</div>
+      <div class="news-body">Joined the <b><a href="https://chirag-agarwall.github.io/">Aikyam Lab</a></b> at UVA to work on <b>multimodal interpretability</b> with <a href="https://chirag-agarwall.github.io/about.html">Dr. Chirag Agarwal</a> and <a href="https://www.cs.virginia.edu/~az9eg/website/home.html">Dr. Aidong Zhang</a>!</div>
+    </div>
+
+      <div class="news-item" data-year="2026">
+      <div class="news-date">Sep</div>
+      <div class="news-body">Our paper <b><a href="https://medici357.github.io/SettingCDOD_Page/">Understanding Object Detector Generalization Gaps through the lens of Setting Specificity</a></b> got accepted at <b>ICVGIP 2026</b>! We show that cross-dataset detection transfer is strongly directional, and that narrow, setting-specific training sources collapse on diverse targets.</div>
+    </div>
+
+      <div class="news-item" data-year="2026">
         <div class="news-date">Aug</div>
         <div class="news-body">Our latest work shows that a frozen text-to-image diffusion transformer already knows how to segment the scenes it generates, with no extra training, giving zero-shot open-vocabulary segmentation. Check out <a href="https://arxiv.org/abs/2608.05878"><b>MaViSeg</b></a>! This came out of a wonderful collaboration with the team at UNC Charlotte, supervised by <a href="https://scholar.google.com/citations?user=GIVbIEgAAAAJ&hl=en">Depeng Xu</a>.</div>
       </div>
@@ -416,6 +428,20 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
     <div class="pub-grid">
 
       <article class="pub">
+        <div class="pub-figure"><img class="pub-thumb" src="images/papers/strike-a-pose.jpg" alt="Strike a POSE"></div>
+        <div>
+          <span class="venue">Under review · 2026</span>
+          <h3 class="pub-title">Strike a POSE: Auditing and Undoing Gender Depiction Bias in Text-to-Image Generation</h3>
+          <p class="pub-authors">Rajatsubhra Chakraborty, <span class="me">Ritabrata Chakraborty</span>, Xujun Che, Cori Faklaris, Sijia Qian, Haopeng Zhang, Xi Niu, Depeng Xu</p>
+          <div class="badges">
+            <span class="badge soon" title="Coming soon">Website</span>
+            <span class="badge soon" title="Coming soon">Paper</span>
+            <span class="badge soon" title="Coming soon">Code</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
         <div class="pub-figure"><img class="pub-thumb" src="images/papers/maviseg.png" alt="MaViSeg"></div>
         <div>
           <span class="venue">Under review · 2026</span>
@@ -439,6 +465,20 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
             <a class="badge" href="https://openreview.net/pdf?id=AJkmF1yHVO" target="_blank" rel="noopener">Paper</a>
             <a class="badge" href="https://github.com/Ritabrata04/m2bind.git" target="_blank" rel="noopener">Code</a>
             <a class="badge" href="https://www.alphaxiv.org/overview/2608.vision-language-models-multilingual-binding" target="_blank" rel="noopener">Blog</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="pub-figure"><img class="pub-thumb" src="images/papers/setting-specificity.jpg" alt="Understanding Object Detector Generalization Gaps through the lens of Setting Specificity"></div>
+        <div>
+          <span class="venue">ICVGIP 2026</span>
+          <h3 class="pub-title">Understanding Object Detector Generalization Gaps through the lens of Setting Specificity</h3>
+          <p class="pub-authors"><span class="me">Ritabrata Chakraborty</span>, Hrishit Mitra, Shivakumara Palaiahnakote, Umapada Pal</p>
+          <div class="badges">
+            <a class="badge" href="https://medici357.github.io/SettingCDOD_Page/" target="_blank" rel="noopener">Website</a>
+            <a class="badge" href="https://medici357.github.io/SettingCDOD_Page/static/pdfs/paper.pdf" target="_blank" rel="noopener">Paper</a>
+            <a class="badge" href="https://github.com/Medici357/SettingCDOD" target="_blank" rel="noopener">Code</a>
           </div>
         </div>
       </article>
