@@ -9,110 +9,42 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-/* Palette — "Studio": matches index.html. Retune via --accent only. */
+/* Same palette and type as index.html. */
 :root{
-  --paper:#f4f4f2;
-  --paper-2:#ebebe7;
-  --ink:#18191b;
-  --ink-soft:#43454a;
-  --muted:#8a8c91;
-  --line:#e4e3dd;
-  --accent:#3644c9;
-  --accent-soft:#3644c914;
-  --card:#fcfcfb;
-  --shadow:0 1px 3px rgba(20,20,25,.05);
-  --maxw:840px;
+  --paper:#f5f6f4; --ink:#000000; --ink-soft:#000000; --muted:#8a8e93; --line:#e3e4de; --card:#fbfcfa;
+  --accent:#3b3ae0;
 }
 html[data-theme="dark"]{
-  --paper:#0e0f11;
-  --paper-2:#16171a;
-  --ink:#ececee;
-  --ink-soft:#b6b8bd;
-  --muted:#7b7d83;
-  --line:#25262a;
-  --accent:#8b97fa;
-  --accent-soft:#8b97fa1f;
-  --card:#151619;
-  --shadow:0 1px 3px rgba(0,0,0,.35);
+  --paper:#0b0c0e; --ink:#ffffff; --ink-soft:#ffffff; --muted:#787c83; --line:#23252a; --card:#131418;
+  --accent:#8f8bff;
 }
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
-body{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:"Hanken Grotesk", system-ui, sans-serif;
-  font-size:17px;
-  line-height:1.62;
-  -webkit-font-smoothing:antialiased;
-  transition:background .35s ease, color .35s ease;
-}
-a{color:var(--accent); text-decoration:none;}
-a:hover{text-decoration:underline; text-underline-offset:3px;}
-.wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px;}
-
-header{padding:52px 0 8px;}
-.topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;}
-.back{
-  color:var(--ink-soft); font-size:15px; border-bottom:1px solid var(--line); padding-bottom:1px;
-}
-.back:hover{color:var(--accent); border-color:var(--accent); text-decoration:none;}
-.toggle{
-  display:inline-flex; align-items:center; gap:8px;
-  background:var(--card); border:1px solid var(--line); color:var(--ink-soft);
-  border-radius:999px; padding:7px 14px; cursor:pointer; font:inherit; font-size:14px;
-  transition:border-color .2s, color .2s, transform .12s;
-}
-.toggle:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-1px);}
-h1{
-  font-family:"Fraunces", serif; font-weight:600; font-size:38px;
-  line-height:1.05; margin:0 0 6px; letter-spacing:-.5px;
-}
-.sub{color:var(--muted); margin:0 0 6px; font-size:16px;}
-
-/* ---------- Year header ---------- */
-.year{
-  display:flex; align-items:center; gap:18px;
-  margin:46px 0 4px;
-}
-.year::after{
-  content:""; flex:1 1 auto; height:1px; background:var(--line);
-}
-.year span{
-  font-family:"Fraunces", serif; font-weight:600; font-size:30px;
-  line-height:1; letter-spacing:-.5px; color:var(--ink);
-  flex:0 0 auto;
-}
-.year:first-child{margin-top:6px;}
-
-/* ---------- News items ---------- */
-.news-item{
-  display:grid; grid-template-columns:96px 1fr; gap:18px;
-  padding:16px 0; border-bottom:1px solid var(--line);
-}
-.news-item:last-child{border-bottom:none;}
-.news-item:has(+ .year){border-bottom:none;}
-.news-date{
-  font-family:"Fraunces", serif; color:var(--accent);
-  font-size:15px; font-weight:600; padding-top:1px; white-space:nowrap;
-}
-.news-body{color:var(--ink-soft);}
-.news-body b{color:var(--ink); font-weight:600;}
-
-.list{padding:6px 0 70px;}
-.foot{
-  text-align:center; color:var(--muted); font-size:13.5px;
-  padding:26px 0 50px; border-top:1px solid var(--line);
-}
-@media (max-width:620px){
-  h1{font-size:31px;}
-  .year{gap:12px; margin-top:36px;}
-  .year span{font-size:26px;}
-  .news-item{grid-template-columns:82px 1fr; gap:12px;}
-  .news-date{font-size:14px;}
-}
+html,body{margin:0; padding:0;}
+body{background:var(--paper); color:var(--ink-soft); font-family:"Instrument Sans", "Helvetica Neue", Arial, sans-serif; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;}
+a{color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb, var(--accent) 40%, transparent);}
+a:hover{text-decoration-color:currentColor;}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px;}
+.wrap{max-width:calc(78ch + 52px); margin:0 auto; padding:0 26px;}
+header{padding:44px 0 8px;}
+.topbar{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:34px;}
+.back{color:var(--ink-soft);}
+.toggle{background:none; border:none; padding:0; cursor:pointer; font:inherit; color:var(--ink-soft);
+  text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px;}
+.toggle:hover{color:var(--accent);}
+#themeIcon{display:none;}
+h1{font-family:"Space Grotesk", sans-serif; font-weight:600; font-size:40px; line-height:1; letter-spacing:-.03em; margin:0;
+  color:var(--ink); padding-bottom:16px; border-bottom:1px solid var(--line);}
+.sub{display:none;}
+.list{padding:28px 0 50px;}
+.news-item{position:relative; padding-left:20px; margin:0 0 11px;}
+.news-item::before{content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border:1.5px solid var(--accent); border-radius:1px;}
+.news-date{font-weight:600; color:var(--ink); margin-right:6px;}
+.news-body b{font-weight:600; color:var(--ink);}
+.foot{color:var(--ink); font-size:14px; padding:20px 0 44px; border-top:1px solid var(--line);}
 </style>
 </head>
 <body>
@@ -130,99 +62,41 @@ h1{
   </header>
 
   <!--
-    To add news: drop a new .news-item at the top of the right year block.
-    Keep data-year on the item — index.html reads it to rebuild these
-    year headers for the 7 latest entries. The .news-date holds the month only.
+    To add news, copy the first line below and put it at the top:
+    <p class="news-item" data-year="2026"><span class="news-date">December 2026,</span> <span class="news-body">Your news here.</span></p>
+    The home page shows the 8 newest items and shortens the month to three letters.
   -->
   <section class="list">
 
-    <div class="year"><span>2026</span></div>
 
+    <p class="news-item" data-year="2026"><span class="news-date">November 2026,</span> <span class="news-body">Joined the <b><a href="https://chirag-agarwall.github.io/">Aikyam Lab</a></b> at UVA to work on <b>multimodal interpretability</b> with <a href="https://chirag-agarwall.github.io/about.html">Dr. Chirag Agarwal</a> and <a href="https://www.cs.virginia.edu/~az9eg/website/home.html">Dr. Aidong Zhang</a>!</span></p>
 
-    <div class="news-item" data-year="2026">
-      <div class="news-date">November</div>
-      <div class="news-body">Joined the <b><a href="https://chirag-agarwall.github.io/">Aikyam Lab</a></b> at UVA to work on <b>multimodal interpretability</b> with <a href="https://chirag-agarwall.github.io/about.html">Dr. Chirag Agarwal</a> and <a href="https://www.cs.virginia.edu/~az9eg/website/home.html">Dr. Aidong Zhang</a>!</div>
-    </div>
+    <p class="news-item" data-year="2026"><span class="news-date">September 2026,</span> <span class="news-body">Our paper <b><a href="https://medici357.github.io/SettingCDOD_Page/">Understanding Object Detector Generalization Gaps through the lens of Setting Specificity</a></b> got accepted at <b>ICVGIP 2026</b>! We show that cross-dataset detection transfer is strongly directional, and that narrow, setting-specific training sources collapse on diverse targets.</span></p>
 
-    <div class="news-item" data-year="2026">
-      <div class="news-date">September</div>
-      <div class="news-body">Our paper <b><a href="https://medici357.github.io/SettingCDOD_Page/">Understanding Object Detector Generalization Gaps through the lens of Setting Specificity</a></b> got accepted at <b>ICVGIP 2026</b>! We show that cross-dataset detection transfer is strongly directional, and that narrow, setting-specific training sources collapse on diverse targets.</div>
-    </div>
+    <p class="news-item" data-year="2026"><span class="news-date">August 2026,</span> <span class="news-body">Joined the <b><a href="https://www.cs.virginia.edu/">University of Virginia</a></b> as an <b>MS CS student</b> this fall! Looking forward to some interesting semesters here. Go Hoos!</span></p>
+    <p class="news-item" data-year="2026"><span class="news-date">August 2026,</span> <span class="news-body">Our latest work shows that a frozen text-to-image diffusion transformer already knows how to segment the scenes it generates, with no extra training, giving zero-shot open-vocabulary segmentation. Check out <a href="https://arxiv.org/abs/2608.05878"><b>MaViSeg</b></a>! This came out of a wonderful collaboration with the team at UNC Charlotte, supervised by <a href="https://scholar.google.com/citations?user=GIVbIEgAAAAJ&hl=en">Depeng Xu</a>.</span></p>
 
-    <div class="news-item" data-year="2026">
-      <div class="news-date">August</div>
-      <div class="news-body">Joined the <b><a href="https://www.cs.virginia.edu/">University of Virginia</a></b> as an <b>MS CS student</b> this fall! Looking forward to some interesting semesters here. Go Hoos!</div>
-    </div>
-    <div class="news-item" data-year="2026">
-      <div class="news-date">August</div>
-      <div class="news-body">Our latest work shows that a frozen text-to-image diffusion transformer already knows how to segment the scenes it generates, with no extra training, giving zero-shot open-vocabulary segmentation. Check out <a href="https://arxiv.org/abs/2608.05878"><b>MaViSeg</b></a>! This came out of a wonderful collaboration with the team at UNC Charlotte, supervised by <a href="https://scholar.google.com/citations?user=GIVbIEgAAAAJ&hl=en">Depeng Xu</a>.</div>
-    </div>
+    <p class="news-item" data-year="2026"><span class="news-date">July 2026,</span> <span class="news-body">After a year-long wait, our paper <a href="https://github.com/pramaniksandip/MoCoMER-V2">MoCoMERV2</a> is accepted <a href="https://link.springer.com/journal/10032">IJDAR!</a> This marks my first journal article, with <a href="https://scholar.google.co.in/citations?hl=en&user=vMx63B4AAAAJ&view_op=list_works&sortby=pubdate">Prof Nibaran Das</a> and team.</span></p>
 
-    <div class="news-item" data-year="2026">
-      <div class="news-date">July</div>
-      <div class="news-body">After a year-long wait, our paper <a href="https://github.com/pramaniksandip/MoCoMER-V2">MoCoMERV2</a> is accepted <a href="https://link.springer.com/journal/10032">IJDAR!</a>
-      This marks my first journal article, with <a href="https://scholar.google.co.in/citations?hl=en&user=vMx63B4AAAAJ&view_op=list_works&sortby=pubdate">Prof Nibaran Das</a>
-      and team.</div>
-    </div>
+    <p class="news-item" data-year="2026"><span class="news-date">June 2026,</span> <span class="news-body">Andha-Dhun, the first ever work on Hindi Audio Descriptions, is accepted at <a href="https://ncvpripg2026.lnmiit.ac.in/">NCVPRIPG 2026!</a> This comes after a year long work on making movies accessible for Indian Blind and Low Vision audiences, during my thesis research with <a href="https://makarandtapaswi.github.io/">Makarand</a> and <a href="https://www.jio.com/platforms/">Jio Platforms Ltd</a>.</span></p>
 
-    <div class="news-item" data-year="2026">
-      <div class="news-date">June</div>
-      <div class="news-body">Andha-Dhun, the first ever work on Hindi Audio Descriptions, is accepted at <a href="https://ncvpripg2026.lnmiit.ac.in/">NCVPRIPG 2026!</a>
-      This comes after a year long work on making movies accessible for Indian Blind and Low Vision audiences, during my thesis research with <a href="https://makarandtapaswi.github.io/">Makarand</a>
-      and <a href="https://www.jio.com/platforms/">Jio Platforms Ltd</a>.</div>
-    </div>
+    <p class="news-item" data-year="2026"><span class="news-date">May 2026,</span> <span class="news-body">Our <a href="https://openreview.net/forum?id=AJkmF1yHVO">latest work</a> shows that vision-language models struggle to keep track of which words belong to which objects once you switch languages. You can <a href="https://openreview.net/pdf?id=AJkmF1yHVO">read the paper here</a>.</span></p>
 
-    <div class="news-item" data-year="2026">
-      <div class="news-date">May</div>
-      <div class="news-body">Our <a href="https://openreview.net/forum?id=AJkmF1yHVO">latest work</a> shows that vision-language models struggle to keep track of which words belong to which objects once you switch languages. You can <a href="https://openreview.net/pdf?id=AJkmF1yHVO">read the paper here</a>.</div>
-    </div>
+    <p class="news-item" data-year="2025"><span class="news-date">November 2025,</span> <span class="news-body">Our paper <b><a href="https://arxiv.org/abs/2506.17144">“Do We Need Large VLMs for Spotting Soccer Actions?”</a></b> accepted to the <b>IJCNLP-AACL 2025</b> Student Research Workshop as an <b>oral presentation</b>! This work was part of my minor thesis @ Manipal University Jaipur. Thank you for the collaboration Avijit and Prof. Sandeep Chaurasia!</span></p>
 
-    <div class="year"><span>2025</span></div>
+    <p class="news-item" data-year="2025"><span class="news-date">October 2025,</span> <span class="news-body">Started as a <b>research intern at the <a href="https://www.manchester.ac.uk/">University of Manchester</a></b> with <a href="https://research.manchester.ac.uk/en/persons/angelo.cangelosi/">Prof. Angelo Cangelosi</a>! Hoping to find ways as to how vision models can "see" better.</span></p>
 
-    <div class="news-item" data-year="2025">
-      <div class="news-date">November</div>
-      <div class="news-body">Our paper <b><a href="https://arxiv.org/abs/2506.17144">“Do We Need Large VLMs for Spotting Soccer Actions?”</a></b> accepted to the <b>IJCNLP-AACL 2025</b> Student Research Workshop as an <b>oral presentation</b>!
-      This work was part of my minor thesis @ Manipal University Jaipur. Thank you for the collaboration Avijit and Prof. Sandeep Chaurasia!</div>
-    </div>
+    <p class="news-item" data-year="2025"><span class="news-date">August 2025,</span> <span class="news-body"><b><a href="https://openreview.net/pdf?id=Eduqrz32U7">TruthLens</a></b> accepted to the <b><a href="https://icml.cc/virtual/2025/51033">ICML 2025</a></b> Workshop on Data in Generative Models.</span></p>
 
-    <div class="news-item" data-year="2025">
-      <div class="news-date">October</div>
-      <div class="news-body">Started as a <b>research intern at the <a href="https://www.manchester.ac.uk/">University of Manchester</a></b> with <a href="https://research.manchester.ac.uk/en/persons/angelo.cangelosi/">Prof. Angelo Cangelosi</a>! Hoping to find ways as to how vision models can "see" better.</div>
-    </div>
+    <p class="news-item" data-year="2025"><span class="news-date">August 2025,</span> <span class="news-body"><a href="https://arxiv.org/abs/2506.20255">Handwriting recognition paper</a> accepted as an <b>Oral at ACPR 2025</b>.</span></p>
 
-    <div class="news-item" data-year="2025">
-      <div class="news-date">August</div>
-      <div class="news-body"><b><a href="https://openreview.net/pdf?id=Eduqrz32U7">TruthLens</a></b> accepted to the <b><a href="https://icml.cc/virtual/2025/51033">ICML 2025</a></b> Workshop on Data in Generative Models.</div>
-    </div>
+    <p class="news-item" data-year="2025"><span class="news-date">July 2025,</span> <span class="news-body">Excited to go on a brief research exploration @ <b><a href="https://lossfunk.com/">Lossfunk</a></b> with <a href="https://invertedpassion.com/">Paras Chopra</a>! For the next few months, I will be looking into how visual explanations by models are faithful to image structures.</span></p>
 
-    <div class="news-item" data-year="2025">
-      <div class="news-date">August</div>
-      <div class="news-body"><a href="https://arxiv.org/abs/2506.20255">Handwriting recognition paper</a> accepted as an <b>Oral at ACPR 2025</b>.</div>
-    </div>
+    <p class="news-item" data-year="2025"><span class="news-date">June 2025,</span> <span class="news-body"><a href="https://arxiv.org/abs/2503.15639">Training-free scene text recognition paper</a> accepted as an <b>Oral at ICDAR 2025</b>.</span></p>
 
-    <div class="news-item" data-year="2025">
-      <div class="news-date">July</div>
-      <div class="news-body">Excited to go on a brief research exploration @ <b><a href="https://lossfunk.com/">Lossfunk</a></b> with <a href="https://invertedpassion.com/">Paras Chopra</a>! For the next few months, I will be looking into how visual explanations by models are
-      faithful to image structures.</div>
-    </div>
+    <p class="news-item" data-year="2025"><span class="news-date">May 2025,</span> <span class="news-body">Joined <b><a href="https://cvit.iiit.ac.in/">CVIT</a></b> @ <b><a href="https://www.iiit.ac.in/">IIIT Hyderabad</a></b> as a research intern! I will be working with <a href="https://makarandtapaswi.github.io/">Prof. Makarand Tapaswi</a> along with <a href="https://www.jio.com/platforms/">Jio Platforms Ltd.</a> on generating accessible audio descriptions for Indian movies.</span></p>
 
-    <div class="news-item" data-year="2025">
-      <div class="news-date">June</div>
-      <div class="news-body"><a href="https://arxiv.org/abs/2503.15639">Training-free scene text recognition paper</a> accepted as an <b>Oral at ICDAR 2025</b>.</div>
-    </div>
-
-    <div class="news-item" data-year="2025">
-      <div class="news-date">May</div>
-      <div class="news-body">Joined <b><a href="https://cvit.iiit.ac.in/">CVIT</a></b> @ <b><a href="https://www.iiit.ac.in/">IIIT Hyderabad</a></b> as a research intern! I will be working with <a href="https://makarandtapaswi.github.io/">Prof. Makarand Tapaswi</a> along with <a href="https://www.jio.com/platforms/">Jio Platforms Ltd.</a> on generating accessible
-      audio descriptions for Indian movies.</div>
-    </div>
-
-    <div class="year"><span>2024</span></div>
-
-    <div class="news-item" data-year="2024">
-      <div class="news-date">May</div>
-      <div class="news-body">Awarded the <b><a href="https://webjapps.ias.ac.in/SEP/SummerFellowships.jsp">IAS–NASI–INSA Summer Research Fellowship</a></b> (≈200 students nationwide).</div>
-    </div>
+    <p class="news-item" data-year="2024"><span class="news-date">May 2024,</span> <span class="news-body">Awarded the <b><a href="https://webjapps.ias.ac.in/SEP/SummerFellowships.jsp">IAS–NASI–INSA Summer Research Fellowship</a></b> (≈200 students nationwide).</span></p>
 
   </section>
 
