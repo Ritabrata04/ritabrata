@@ -9,19 +9,19 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 /* ============================================================
    "Model's-eye" — hover the portrait to see the model's attention.
-   Type: Space Grotesk (display) / Inter (body) / JetBrains Mono (data).
+   Type: Space Grotesk (name, headings, titles) / Instrument Sans (text) / IBM Plex Mono (labels).
    Retune the whole page from --accent.
    ============================================================ */
 :root{
   --paper:#f5f6f4;
   --paper-2:#ecece9;
-  --ink:#0f1113;
-  --ink-soft:#3f4247;
+  --ink:#000000;
+  --ink-soft:#000000;
   --muted:#8a8e93;
   --line:#e3e4de;
   --card:#fbfcfa;
@@ -29,13 +29,13 @@
   --accent-soft:#3b3ae012;
   --heat:#ff5a3c;
   --maxw:1240px;
-  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 html[data-theme="dark"]{
   --paper:#0b0c0e;
   --paper-2:#141518;
-  --ink:#eef0f2;
-  --ink-soft:#b4b7bd;
+  --ink:#ffffff;
+  --ink-soft:#ffffff;
   --muted:#787c83;
   --line:#23252a;
   --card:#131418;
@@ -48,9 +48,9 @@ html,body{margin:0;padding:0;}
 body{
   background:var(--paper);
   color:var(--ink);
-  font-family:"Inter", system-ui, sans-serif;
-  font-size:16.5px;
-  line-height:1.6;
+  font-family:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size:17px;
+  line-height:1.65;
   -webkit-font-smoothing:antialiased;
   transition:background .4s ease, color .4s ease;
 }
@@ -115,7 +115,7 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
   font-family:"Space Grotesk", sans-serif; font-weight:700;
   font-size:clamp(40px, 5.6vw, 66px); line-height:.97; letter-spacing:-.03em; margin:0 0 10px;
 }
-.intro .native{font-size:20px; color:var(--muted); font-weight:400;}
+.intro .native{font-size:20px; color:var(--ink); font-weight:400;}
 .intro .tag{color:var(--ink-soft); font-size:17px; margin:18px 0 0; max-width:54ch;}
 .intro .tag strong{color:var(--ink); font-weight:600;}
 .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px;}
@@ -139,13 +139,13 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
 .tabbar-inner{display:flex; align-items:center; gap:16px; height:54px;}
 .tabs{display:flex; gap:2px;}
 .tab{
-  appearance:none; background:none; border:none; cursor:pointer; position:relative;
+  appearance:none; background:none; border:none; cursor:pointer; position:relative; text-decoration:none;
   font-family:var(--mono); font-size:13px; color:var(--muted);
   padding:8px 14px; border-radius:8px; transition:color .15s, background .15s;
 }
 .tab:hover{color:var(--ink); background:var(--paper-2);}
-.tab[aria-selected="true"]{color:var(--ink);}
-.tab[aria-selected="true"]::after{
+.tab[aria-current="true"]{color:var(--ink);}
+.tab[aria-current="true"]::after{
   content:""; position:absolute; left:14px; right:14px; bottom:-1px; height:2px; background:var(--accent); border-radius:2px;
 }
 .ctrls{margin-left:auto; display:flex; gap:8px; align-items:center;}
@@ -163,79 +163,61 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
 .toggle:hover{border-color:var(--accent); color:var(--accent);}
 
 /* ---------- Panels ---------- */
-.panel{display:none; padding:36px 0 84px;}
-.panel.active{display:block; animation:fade .35s ease;}
-@keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+.panel{display:block; padding:56px 0 6px; scroll-margin-top:54px;}
+.panel:last-of-type{padding-bottom:84px;}
 
-/* ---------- News ---------- */
-.news-top{display:flex; justify-content:flex-end; margin-bottom:8px;}
-.arch{font-family:var(--mono); font-size:12.5px; color:var(--muted);}
-.arch:hover{color:var(--accent); text-decoration:none;}
-.news-list{display:grid; grid-template-columns:1fr 1fr; column-gap:54px;}
-.yr{
-  grid-column:1 / -1; font-family:var(--mono); font-size:12.5px; color:var(--accent);
-  letter-spacing:.06em; margin:26px 0 4px; padding-bottom:6px; border-bottom:1px solid var(--line);
+/* ---------- Sections ----------
+   One scrolling page. Paper rows put a big framed teaser beside the text;
+   each teaser carries its venue as a detection label, in the same style as
+   the hero's boxes: filled = accepted, dashed = in review, orange = oral. */
+.sec-h{
+  font-family:"Space Grotesk", sans-serif; font-weight:600; font-size:28px; letter-spacing:-.02em;
+  color:var(--ink); margin:0 0 26px; padding-bottom:12px; border-bottom:1px solid var(--line);
 }
-.yr:first-of-type{margin-top:0;}
-.news-item{
-  display:grid; grid-template-columns:56px 1fr; gap:16px;
-  padding:15px 0; border-bottom:1px solid var(--line); align-items:start;
-}
-.news-date{font-family:var(--mono); font-size:12.5px; color:var(--muted); padding-top:2px; white-space:nowrap;}
-.news-body{color:var(--ink-soft); font-size:15px;}
-.news-body b{color:var(--ink); font-weight:600;}
+.panel p{margin:0;}
+.panel a{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb, var(--accent) 40%, transparent);}
+.panel a:hover{text-decoration-color:currentColor;}
+.grot{font-family:"Space Grotesk", sans-serif; font-weight:500; letter-spacing:-.01em; color:var(--ink);}
 
-/* ---------- Publications ---------- */
-.pub-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px;}
-.pub{
-  position:relative; display:grid; grid-template-columns:150px 1fr; gap:18px; align-items:start;
-  padding:18px; border:1px solid var(--line); border-radius:12px; background:var(--card);
-  transition:border-color .2s ease;
+.chips{position:absolute; left:-7px; top:-12px; display:flex; gap:4px; z-index:1;}
+.chip{
+  font-family:var(--mono); font-size:11.5px; font-weight:500; line-height:1; white-space:nowrap;
+  padding:5px 8px; border-radius:3px 3px 3px 0; color:#fff; background:var(--accent); border:1px solid var(--accent);
 }
-.pub:hover{border-color:var(--accent);}
-.pub-figure{position:relative;}
-.pub-thumb{
-  width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px;
-  background:var(--paper-2); cursor:zoom-in; transition:filter .2s ease;
-}
-.pub:hover .pub-thumb{filter:saturate(1.05);}
-.oral-flag{
-  position:absolute; top:8px; right:8px;
-  font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.08em; text-transform:uppercase;
-  color:#fff; background:var(--accent); border-radius:999px; padding:2px 8px;
-}
-.venue{font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; color:var(--accent); text-transform:uppercase;}
-.pub-title{
-  font-family:"Space Grotesk", sans-serif; font-weight:600; font-size:18px; line-height:1.28;
-  margin:8px 0 6px; color:var(--ink); letter-spacing:-.01em;
-}
-.pub-authors{color:var(--ink-soft); font-size:14px; margin:0 0 12px;}
-.pub-authors .me{color:var(--ink); font-weight:600; border-bottom:1.5px solid var(--accent);}
-.badges{display:flex; flex-wrap:wrap; gap:7px;}
-.badge{
-  font-family:var(--mono); font-size:12px; color:var(--ink-soft);
-  border:1px solid var(--line); border-radius:7px; padding:4px 10px; background:var(--paper);
-  transition:all .15s ease;
-}
-.badge.soon{opacity:.45; cursor:default; border-style:dashed;}
-.badge.soon:hover{color:var(--ink-soft); border-color:var(--line); transform:none;}
-.badge:hover{color:var(--accent); border-color:var(--accent); text-decoration:none; transform:translateY(-1px);}
+.chip.pending{color:var(--ink); background:var(--paper); border:1px dashed var(--ink);}
+.chip.oral{background:var(--heat); border-color:var(--heat);}
 
-/* ---------- Experience ---------- */
-.exp-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px;}
-.exp{
-  padding:18px; border:1px solid var(--line); border-radius:12px; background:var(--card);
-  transition:border-color .2s ease;
-}
-.exp:hover{border-color:var(--accent);}
-.exp-head{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline;}
-.exp-role{font-family:"Space Grotesk"; font-weight:600; font-size:16px; color:var(--ink); margin:0; letter-spacing:-.01em;}
-.exp-where{color:var(--accent);}
-.exp-date{font-family:var(--mono); font-size:11.5px; color:var(--muted); white-space:nowrap;}
-.exp-advisor{color:var(--muted); font-size:13.5px; margin:4px 0 7px;}
-.exp-desc{color:var(--ink-soft); font-size:14.5px; margin:0;}
-.service{color:var(--ink-soft); font-size:15px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line);}
-.service b{color:var(--ink);}
+/* News: a plain list, date first */
+.news-list{max-width:78ch;}
+.news-item{position:relative; padding-left:20px; margin:0 0 11px;}
+.news-item::before{content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border:1.5px solid var(--accent); border-radius:1px;}
+.news-date{font-weight:600; color:var(--ink); margin-right:6px;}
+.news-body b{font-weight:600; color:var(--ink);}
+.news-more{display:inline-block; margin:8px 0 0 20px;}
+
+/* Publications */
+.pub{display:grid; grid-template-columns:340px minmax(0,66ch); column-gap:36px; padding:34px 0; border-top:1px solid var(--line);}
+.pub:first-child{border-top:none; padding-top:12px;}
+.pub-fig{position:relative; align-self:start; margin:0;}
+.pub-thumb{display:block; width:100%; aspect-ratio:16 / 10; object-fit:contain; padding:10px; background:#fff;
+  border:1px solid var(--line); border-radius:4px; cursor:zoom-in;}
+.pub-title{margin:0; font-size:19px; line-height:1.32;}
+.pub-title a{color:var(--ink); text-decoration-color:color-mix(in srgb, var(--ink) 25%, transparent);}
+.pub-title a:hover{color:var(--accent);}
+.pub-authors{margin-top:7px !important; font-size:15px; color:var(--ink);}
+.pub-authors .me{color:var(--accent); font-weight:600;}
+.pub-links{margin-top:9px !important; display:flex; flex-wrap:wrap; gap:2px 18px; font-size:15px; font-weight:500;}
+.pub-links .soon{color:var(--ink); font-weight:400; cursor:default;}
+.pub-tldr{margin-top:11px !important; font-size:15.5px; color:var(--ink-soft);}
+
+/* Experience */
+.exp{display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:24px; max-width:78ch; margin:0 0 26px;}
+.exp > *{grid-column:1 / -1;}
+.exp-where{grid-column:1; grid-row:1; margin:0; font-size:18px; line-height:1.3;}
+.exp-date{grid-column:2; grid-row:1; font-family:var(--mono); font-size:12.5px; color:var(--ink); padding-top:4px; white-space:nowrap;}
+.exp-role{color:var(--ink-soft); font-style:italic; margin-top:2px !important;}
+.exp-desc{margin-top:6px !important; color:var(--ink-soft);}
 
 .foot{
   font-family:var(--mono); text-align:center; color:var(--muted); font-size:12px;
@@ -254,7 +236,7 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
 }
 .cmdk-input{
   width:100%; border:none; outline:none; background:transparent; color:var(--ink);
-  font-family:"Inter"; font-size:16px; padding:16px 18px; border-bottom:1px solid var(--line);
+  font-family:"Space Grotesk", sans-serif; font-size:16px; padding:16px 18px; border-bottom:1px solid var(--line);
 }
 .cmdk-input::placeholder{color:var(--muted);}
 .cmdk-list{max-height:52vh; overflow:auto; padding:6px;}
@@ -275,20 +257,24 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
 .lightbox img{max-width:94%; max-height:90%; border-radius:10px; box-shadow:0 24px 70px rgba(0,0,0,.5);}
 .lb-close{position:absolute; top:14px; right:22px; font-size:32px; color:#fff; background:none; border:none; cursor:pointer;}
 
-@media (max-width:900px){
-  .pub-grid, .exp-grid{grid-template-columns:1fr;}
-  .news-list{grid-template-columns:1fr; column-gap:0;}
+@media (max-width:860px){
+  .pub{grid-template-columns:minmax(0,1fr); row-gap:22px;}
+  .pub-fig{max-width:420px; margin-top:10px;}
+  .exp{grid-template-columns:minmax(0,1fr);}
+  .exp-date{grid-column:1; grid-row:auto; padding:0 0 2px;}
+}
+@media (max-width:520px){
+  .kbd{display:none;}
+  .tab{padding:8px 10px;}
 }
 @media (max-width:720px){
   .hero{padding:48px 0 26px;}
   .hero-inner{grid-template-columns:1fr; gap:28px;}
   .portrait{width:180px; height:180px;}
   .pcol{width:180px;}
-  .pub{grid-template-columns:1fr; gap:14px;}
-  .pub-figure{max-width:300px;}
 }
 @media (prefers-reduced-motion:reduce){
-  .panel.active{animation:none;}
+
   .portrait.active .scan{animation:none; opacity:0;}
 }
 </style>
@@ -354,10 +340,10 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
 <!-- ===== Sticky tab bar ===== -->
 <div class="tabbar">
   <div class="wrap tabbar-inner">
-    <nav class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="news" aria-selected="true">news</button>
-      <button class="tab" role="tab" data-tab="pubs" aria-selected="false">publications</button>
-      <button class="tab" role="tab" data-tab="exp"  aria-selected="false">experience</button>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab" href="#news" data-tab="news" aria-current="true">news</a>
+      <a class="tab" href="#pubs" data-tab="pubs">publications</a>
+      <a class="tab" href="#exp" data-tab="exp">experience</a>
     </nav>
     <div class="ctrls">
       <button class="kbd" id="openK" aria-label="Open command menu"><span id="kchip">⌘K</span></button>
@@ -369,194 +355,123 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
 <main class="wrap">
 
   <!-- ===== News ===== -->
-  <section class="panel active" id="news" role="tabpanel">
-    <div class="news-top"><a class="arch" href="news.html">full archive →</a></div>
+  <section class="panel" id="news" aria-labelledby="h-news">
+    <h2 class="sec-h" id="h-news">News</h2>
     <div class="news-list" id="news-list">
-      <div class="yr">2026</div>
-
-      <div class="news-item" data-year="2026">
-      <div class="news-date">Nov</div>
-      <div class="news-body">Joined the <b><a href="https://chirag-agarwall.github.io/">Aikyam Lab</a></b> at UVA to work on <b>multimodal interpretability</b> with <a href="https://chirag-agarwall.github.io/about.html">Dr. Chirag Agarwal</a> and <a href="https://www.cs.virginia.edu/~az9eg/website/home.html">Dr. Aidong Zhang</a>!</div>
+      <p class="news-item" data-year="2026"><span class="news-date">Nov 2026,</span> <span class="news-body">Joined the <b><a href="https://chirag-agarwall.github.io/">Aikyam Lab</a></b> at UVA to work on <b>multimodal interpretability</b> with <a href="https://chirag-agarwall.github.io/about.html">Dr. Chirag Agarwal</a> and <a href="https://www.cs.virginia.edu/~az9eg/website/home.html">Dr. Aidong Zhang</a>!</span></p>
+      <p class="news-item" data-year="2026"><span class="news-date">Sep 2026,</span> <span class="news-body">Our paper <b><a href="https://medici357.github.io/SettingCDOD_Page/">Understanding Object Detector Generalization Gaps through the lens of Setting Specificity</a></b> got accepted at <b>ICVGIP 2026</b>! We show that cross-dataset detection transfer is strongly directional, and that narrow, setting-specific training sources collapse on diverse targets.</span></p>
+      <p class="news-item" data-year="2026"><span class="news-date">Aug 2026,</span> <span class="news-body">Joined the <b><a href="https://www.cs.virginia.edu/">University of Virginia</a></b> as an <b>MS CS student</b> this fall! Looking forward to some interesting semesters here. Go Hoos!</span></p>
+      <p class="news-item" data-year="2026"><span class="news-date">Aug 2026,</span> <span class="news-body">Our latest work shows that a frozen text-to-image diffusion transformer already knows how to segment the scenes it generates, with no extra training, giving zero-shot open-vocabulary segmentation. Check out <a href="https://arxiv.org/abs/2608.05878"><b>MaViSeg</b></a>! This came out of a wonderful collaboration with the team at UNC Charlotte, supervised by <a href="https://scholar.google.com/citations?user=GIVbIEgAAAAJ&hl=en">Depeng Xu</a>.</span></p>
+      <p class="news-item" data-year="2026"><span class="news-date">Jul 2026,</span> <span class="news-body">After a year-long wait, our paper <a href="https://github.com/pramaniksandip/MoCoMER-V2">MoCoMERV2</a> is accepted <a href="https://link.springer.com/journal/10032">IJDAR!</a> This marks my first journal article, with <a href="https://scholar.google.co.in/citations?hl=en&user=vMx63B4AAAAJ&view_op=list_works&sortby=pubdate">Prof Nibaran Das</a> and team.</span></p>
+      <p class="news-item" data-year="2026"><span class="news-date">Jun 2026,</span> <span class="news-body">Andha-Dhun, the first ever work on Hindi Audio Descriptions, is accepted at <a href="https://ncvpripg2026.lnmiit.ac.in/">NCVPRIPG 2026!</a> This comes after a year long work on making movies accessible for Indian Blind and Low Vision audiences, during my thesis research with <a href="https://makarandtapaswi.github.io/">Makarand</a> and <a href="https://www.jio.com/platforms/">Jio Platforms Ltd</a>.</span></p>
+      <p class="news-item" data-year="2026"><span class="news-date">May 2026,</span> <span class="news-body">Our <a href="https://openreview.net/forum?id=AJkmF1yHVO">latest work</a> shows that vision-language models struggle to keep track of which words belong to which objects once you switch languages. You can <a href="https://openreview.net/pdf?id=AJkmF1yHVO">read the paper here</a>.</span></p>
+      <p class="news-item" data-year="2025"><span class="news-date">Nov 2025,</span> <span class="news-body">Our paper <b><a href="https://arxiv.org/abs/2506.17144">“Do We Need Large VLMs for Spotting Soccer Actions?”</a></b> accepted to the <b>IJCNLP-AACL 2025</b> Student Research Workshop as an <b>oral presentation</b>! This work was part of my minor thesis @ Manipal University Jaipur. Thank you for the collaboration Avijit and Prof. Sandeep Chaurasia!</span></p>
     </div>
-
-      <div class="news-item" data-year="2026">
-      <div class="news-date">Sep</div>
-      <div class="news-body">Our paper <b><a href="https://medici357.github.io/SettingCDOD_Page/">Understanding Object Detector Generalization Gaps through the lens of Setting Specificity</a></b> got accepted at <b>ICVGIP 2026</b>! We show that cross-dataset detection transfer is strongly directional, and that narrow, setting-specific training sources collapse on diverse targets.</div>
-    </div>
-
-      <div class="news-item" data-year="2026">
-        <div class="news-date">Aug</div>
-        <div class="news-body">Our latest work shows that a frozen text-to-image diffusion transformer already knows how to segment the scenes it generates, with no extra training, giving zero-shot open-vocabulary segmentation. Check out <a href="https://arxiv.org/abs/2608.05878"><b>MaViSeg</b></a>! This came out of a wonderful collaboration with the team at UNC Charlotte, supervised by <a href="https://scholar.google.com/citations?user=GIVbIEgAAAAJ&hl=en">Depeng Xu</a>.</div>
-      </div>
-
-      <div class="news-item" data-year="2026">
-        <div class="news-date">Jul</div>
-        <div class="news-body">After a year-long wait, our paper <a href="https://github.com/pramaniksandip/MoCoMER-V2">MoCoMERV2</a> is accepted <a href="https://link.springer.com/journal/10032">IJDAR!</a> This marks my first journal article, with <a href="https://scholar.google.co.in/citations?hl=en&user=vMx63B4AAAAJ">Prof Nibaran Das</a> and team.</div>
-      </div>
-
-      <div class="news-item" data-year="2026">
-        <div class="news-date">Jun</div>
-        <div class="news-body">Andha-Dhun, the first ever work on Hindi Audio Descriptions, is accepted at <a href="https://ncvpripg2026.lnmiit.ac.in/">NCVPRIPG 2026!</a> This comes after a year of making movies accessible for Indian Blind and Low Vision audiences, during my thesis research with <a href="https://makarandtapaswi.github.io/">Makarand</a> and <a href="https://www.jio.com/platforms/">Jio Platforms Ltd</a>.</div>
-      </div>
-
-      <div class="news-item" data-year="2026">
-        <div class="news-date">May</div>
-        <div class="news-body">Our <a href="https://openreview.net/forum?id=AJkmF1yHVO">latest work</a> shows that vision-language models struggle to keep track of which words belong to which objects once you switch languages. You can <a href="https://openreview.net/pdf?id=AJkmF1yHVO">read the paper here</a>.</div>
-      </div>
-
-      <div class="yr">2025</div>
-
-      <div class="news-item" data-year="2025">
-        <div class="news-date">Nov</div>
-        <div class="news-body">Our paper <b><a href="https://arxiv.org/abs/2506.17144">“Do We Need Large VLMs for Spotting Soccer Actions?”</a></b> accepted to the <b>IJCNLP-AACL 2025</b> Student Research Workshop as an <b>oral</b>! Part of my minor thesis @ Manipal University Jaipur. Thank you Avijit and Prof. Sandeep Chaurasia!</div>
-      </div>
-
-      <div class="news-item" data-year="2025">
-        <div class="news-date">Oct</div>
-        <div class="news-body">Started as a <b>research intern at the <a href="https://www.manchester.ac.uk/">University of Manchester</a></b> with <a href="https://research.manchester.ac.uk/en/persons/angelo.cangelosi/">Prof. Angelo Cangelosi</a>! Hoping to find ways as to how vision models can "see" better.</div>
-      </div>
-
-      <div class="news-item" data-year="2025">
-        <div class="news-date">Aug</div>
-        <div class="news-body"><b><a href="https://openreview.net/pdf?id=Eduqrz32U7">TruthLens</a></b> accepted to the <b><a href="https://icml.cc/virtual/2025/51033">ICML 2025</a></b> Workshop on Data in Generative Models.</div>
-      </div>
-    </div>
+    <a class="news-more" href="news.html">All news since 2024</a>
   </section>
 
   <!-- ===== Publications ===== -->
-  <section class="panel" id="pubs" role="tabpanel">
-    <div class="pub-grid">
+  <section class="panel" id="pubs" aria-labelledby="h-pubs">
+    <h2 class="sec-h" id="h-pubs">Publications</h2>
+    <div class="pub-list">
 
       <article class="pub">
-        <div class="pub-figure"><img class="pub-thumb" src="images/papers/strike-a-pose.jpg" alt="Strike a POSE"></div>
+        <figure class="pub-fig"><span class="chips"><span class="chip pending">in review</span></span><img class="pub-thumb" src="images/papers/strike-a-pose.jpg" alt="Strike a POSE" loading="lazy"></figure>
         <div>
-          <span class="venue">Under review · 2026</span>
-          <h3 class="pub-title">Strike a POSE: Auditing and Undoing Gender Depiction Bias in Text-to-Image Generation</h3>
+          <h3 class="pub-title grot">Strike a POSE: Auditing and Undoing Gender Depiction Bias in Text-to-Image Generation</h3>
           <p class="pub-authors">Rajatsubhra Chakraborty, <span class="me">Ritabrata Chakraborty</span>, Xujun Che, Cori Faklaris, Sijia Qian, Haopeng Zhang, Xi Niu, Depeng Xu</p>
-          <div class="badges">
-            <span class="badge soon" title="Coming soon">Website</span>
-            <span class="badge soon" title="Coming soon">Paper</span>
-            <span class="badge soon" title="Coming soon">Code</span>
-          </div>
+          <p class="pub-links"><span class="soon" title="Not public yet">Website</span> <span class="soon" title="Not public yet">Paper</span> <span class="soon" title="Not public yet">Code</span></p>
+          <p class="pub-tldr">Ask for a woman firefighter and the model draws one, posing for the camera while men are shown doing the job. POSE audits this depiction gap, and EAM, a training-free sampler, cuts it by 79–97%.</p>
         </div>
       </article>
 
       <article class="pub">
-        <div class="pub-figure"><img class="pub-thumb" src="images/papers/maviseg.png" alt="MaViSeg"></div>
+        <figure class="pub-fig"><span class="chips"><span class="chip pending">in review</span></span><img class="pub-thumb" src="images/papers/maviseg.png" alt="MaViSeg" loading="lazy"></figure>
         <div>
-          <span class="venue">Under review · 2026</span>
-          <h3 class="pub-title">MaViSeg: Manifold Propagation and Visual Prototypes for Zero-Shot Open-Vocabulary Segmentation on Diffusion Transformers</h3>
+          <h3 class="pub-title grot"><a href="https://arxiv.org/abs/2608.05878" target="_blank" rel="noopener">MaViSeg: Manifold Propagation and Visual Prototypes for Zero-Shot Open-Vocabulary Segmentation on Diffusion Transformers</a></h3>
           <p class="pub-authors">Rajatsubhra Chakraborty*, Xujun Che*, <span class="me">Ritabrata Chakraborty</span>, Xi Niu, Depeng Xu</p>
-          <div class="badges">
-            <a class="badge" href="https://ritabrata04.github.io/maviseg" target="_blank" rel="noopener">Website</a>
-            <a class="badge" href="https://arxiv.org/abs/2608.05878" target="_blank" rel="noopener">Paper</a>
-          </div>
+          <p class="pub-links"><a href="https://ritabrata04.github.io/maviseg" target="_blank" rel="noopener">Website</a> <a href="https://arxiv.org/abs/2608.05878" target="_blank" rel="noopener">Paper</a></p>
+          <p class="pub-tldr">A training-free layer that sharpens zero-shot open-vocabulary segmentation read out of diffusion transformers, with the best training-free results across six benchmarks.</p>
         </div>
       </article>
 
       <article class="pub">
-        <div class="pub-figure"><img class="pub-thumb" src="images/papers/m2bind.png" alt="Vision-Language Models are Fragile Multilingual Associators"></div>
+        <figure class="pub-fig"><span class="chips"><span class="chip pending">in review</span></span><img class="pub-thumb" src="images/papers/m2bind.png" alt="Vision-Language Models are Fragile Multilingual Associators" loading="lazy"></figure>
         <div>
-          <span class="venue">Under review · 2026</span>
-          <h3 class="pub-title">Vision-Language Models are Fragile Multilingual Associators</h3>
+          <h3 class="pub-title grot"><a href="https://openreview.net/pdf?id=AJkmF1yHVO" target="_blank" rel="noopener">Vision-Language Models are Fragile Multilingual Associators</a></h3>
           <p class="pub-authors"><span class="me">Ritabrata Chakraborty</span>, Rajatsubhra Chakraborty, Shivakumara Palaiahnakote, Umapada Pal, Angelo Cangelosi</p>
-          <div class="badges">
-            <a class="badge" href="https://ritabrata04.github.io/m2bind/" target="_blank" rel="noopener">Website</a>
-            <a class="badge" href="https://openreview.net/pdf?id=AJkmF1yHVO" target="_blank" rel="noopener">Paper</a>
-            <a class="badge" href="https://github.com/Ritabrata04/m2bind.git" target="_blank" rel="noopener">Code</a>
-            <a class="badge" href="https://www.alphaxiv.org/overview/2608.vision-language-models-multilingual-binding" target="_blank" rel="noopener">Blog</a>
-          </div>
+          <p class="pub-links"><a href="https://ritabrata04.github.io/m2bind/" target="_blank" rel="noopener">Website</a> <a href="https://openreview.net/pdf?id=AJkmF1yHVO" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/Ritabrata04/m2bind.git" target="_blank" rel="noopener">Code</a> <a href="https://www.alphaxiv.org/overview/2608.vision-language-models-multilingual-binding" target="_blank" rel="noopener">Blog</a></p>
+          <p class="pub-tldr">Vision-language models lose track of which words belong to which objects once you switch languages.</p>
         </div>
       </article>
 
       <article class="pub">
-        <div class="pub-figure"><img class="pub-thumb" src="images/papers/setting-specificity.jpg" alt="Understanding Object Detector Generalization Gaps through the lens of Setting Specificity"></div>
+        <figure class="pub-fig"><span class="chips"><span class="chip">ICVGIP 2026</span></span><img class="pub-thumb" src="images/papers/setting-specificity.jpg" alt="Understanding Object Detector Generalization Gaps through the lens of Setting Specificity" loading="lazy"></figure>
         <div>
-          <span class="venue">ICVGIP 2026</span>
-          <h3 class="pub-title">Understanding Object Detector Generalization Gaps through the lens of Setting Specificity</h3>
+          <h3 class="pub-title grot"><a href="https://medici357.github.io/SettingCDOD_Page/static/pdfs/paper.pdf" target="_blank" rel="noopener">Understanding Object Detector Generalization Gaps through the lens of Setting Specificity</a></h3>
           <p class="pub-authors"><span class="me">Ritabrata Chakraborty</span>, Hrishit Mitra, Shivakumara Palaiahnakote, Umapada Pal</p>
-          <div class="badges">
-            <a class="badge" href="https://medici357.github.io/SettingCDOD_Page/" target="_blank" rel="noopener">Website</a>
-            <a class="badge" href="https://medici357.github.io/SettingCDOD_Page/static/pdfs/paper.pdf" target="_blank" rel="noopener">Paper</a>
-            <a class="badge" href="https://github.com/Medici357/SettingCDOD" target="_blank" rel="noopener">Code</a>
-          </div>
+          <p class="pub-links"><a href="https://medici357.github.io/SettingCDOD_Page/" target="_blank" rel="noopener">Website</a> <a href="https://medici357.github.io/SettingCDOD_Page/static/pdfs/paper.pdf" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/Medici357/SettingCDOD" target="_blank" rel="noopener">Code</a></p>
+          <p class="pub-tldr">Detectors transfer across datasets far better in one direction than the other, and narrow, setting-specific training data collapses on diverse targets.</p>
         </div>
       </article>
 
       <article class="pub">
-        <div class="pub-figure"><img class="pub-thumb" src="images/papers/mocomer-v2.png" alt="MoCoMER-V2"></div>
+        <figure class="pub-fig"><span class="chips"><span class="chip">IJDAR 2026</span></span><img class="pub-thumb" src="images/papers/mocomer-v2.png" alt="MoCoMER-V2" loading="lazy"></figure>
         <div>
-          <span class="venue">IJDAR · 2026</span>
-          <h3 class="pub-title">MoCoMER-V2: Mask &amp; Match for Self-Supervised Attention to Recognize Handwritten Math Expression</h3>
+          <h3 class="pub-title grot"><a href="https://link.springer.com/article/10.1007/s10032-026-00610-9" target="_blank" rel="noopener">MoCoMER-V2: Mask &amp; Match for Self-Supervised Attention to Recognize Handwritten Math Expression</a></h3>
           <p class="pub-authors">Sandip Pramanik*, Shree Mitra*, <span class="me">Ritabrata Chakraborty</span>, Nibaran Das</p>
-          <div class="badges">
-            <a class="badge" href="https://link.springer.com/article/10.1007/s10032-026-00610-9" target="_blank" rel="noopener">Paper</a>
-            <a class="badge" href="https://github.com/pramaniksandip/MoCoMER-V2" target="_blank" rel="noopener">Code</a>
-          </div>
+          <p class="pub-links"><a href="https://link.springer.com/article/10.1007/s10032-026-00610-9" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/pramaniksandip/MoCoMER-V2" target="_blank" rel="noopener">Code</a></p>
+          <p class="pub-tldr">Self-supervised pretraining with progressive masking for handwritten math recognition, decoding straight to LaTeX, tested on CROHME 2014 to 2023.</p>
         </div>
       </article>
 
       <article class="pub">
-        <div class="pub-figure"><span class="oral-flag">Oral</span><img class="pub-thumb" src="images/papers/andha-dhun.png" alt="ANDHA-DHUN"></div>
+        <figure class="pub-fig"><span class="chips"><span class="chip">NCVPRIPG 2026</span><span class="chip oral">oral</span></span><img class="pub-thumb" src="images/papers/andha-dhun.png" alt="ANDHA-DHUN" loading="lazy"></figure>
         <div>
-          <span class="venue">NCVPRIPG 2026</span>
-          <h3 class="pub-title">ANDHA-DHUN: A First Look at Audio Descriptions in Hindi</h3>
+          <h3 class="pub-title grot"><a href="https://arxiv.org/pdf/2607.06457v1" target="_blank" rel="noopener">ANDHA-DHUN: A First Look at Audio Descriptions in Hindi</a></h3>
           <p class="pub-authors"><span class="me">Ritabrata Chakraborty</span>, Divy Kala, Nisheeth Bhooshan Gupta, Ganji Sreeram, Pailla Balakrishna Reddy, Makarand Tapaswi</p>
-          <div class="badges">
-            <a class="badge" href="https://arxiv.org/pdf/2607.06457v1" target="_blank" rel="noopener">Paper</a>
-            <a class="badge" href="https://github.com/katha-ai/AndhaDhun-HindiAD" target="_blank" rel="noopener">Code</a>
-          </div>
+          <p class="pub-links"><a href="https://arxiv.org/pdf/2607.06457v1" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/katha-ai/AndhaDhun-HindiAD" target="_blank" rel="noopener">Code</a></p>
+          <p class="pub-tldr">The first dataset of human-written Hindi audio descriptions, from eight films. Translating English descriptions misses the cultural references.</p>
         </div>
       </article>
 
       <article class="pub">
-        <div class="pub-figure"><span class="oral-flag">Oral</span><img class="pub-thumb" src="images/papers/soccer.png" alt="Do We Need Large VLMs for Spotting Soccer Actions?"></div>
+        <figure class="pub-fig"><span class="chips"><span class="chip">IJCNLP-AACL 2025 SRW</span><span class="chip oral">oral</span></span><img class="pub-thumb" src="images/papers/soccer.png" alt="Do We Need Large VLMs for Spotting Soccer Actions?" loading="lazy"></figure>
         <div>
-          <span class="venue">IJCNLP-AACL 2025 SRW</span>
-          <h3 class="pub-title">Do We Need Large VLMs for Spotting Soccer Actions?</h3>
+          <h3 class="pub-title grot"><a href="https://arxiv.org/pdf/2506.17144" target="_blank" rel="noopener">Do We Need Large VLMs for Spotting Soccer Actions?</a></h3>
           <p class="pub-authors"><span class="me">Ritabrata Chakraborty</span>, Rajatsubhra Chakraborty, Avijit Dasgupta, Sandeep Chaurasia</p>
-          <div class="badges">
-            <a class="badge" href="https://arxiv.org/pdf/2506.17144" target="_blank" rel="noopener">Paper</a>
-          </div>
+          <p class="pub-links"><a href="https://arxiv.org/pdf/2506.17144" target="_blank" rel="noopener">Paper</a></p>
+          <p class="pub-tldr">Reading expert commentary with LLM judges gets close to video-based soccer action spotters, with no video compute at all.</p>
         </div>
       </article>
 
       <article class="pub">
-        <div class="pub-figure"><span class="oral-flag">Oral</span><img class="pub-thumb" src="images/papers/acpr2025.png" alt="A Transformer Based Handwriting Recognition System"></div>
+        <figure class="pub-fig"><span class="chips"><span class="chip">ACPR 2025</span><span class="chip oral">oral</span></span><img class="pub-thumb" src="images/papers/acpr2025.png" alt="A Transformer Based Handwriting Recognition System" loading="lazy"></figure>
         <div>
-          <span class="venue">ACPR 2025</span>
-          <h3 class="pub-title">A Transformer Based Handwriting Recognition System Jointly Using Online and Offline Features</h3>
+          <h3 class="pub-title grot"><a href="https://arxiv.org/abs/2506.20255" target="_blank" rel="noopener">A Transformer Based Handwriting Recognition System Jointly Using Online and Offline Features</a></h3>
           <p class="pub-authors">Ayush Lodh*, <span class="me">Ritabrata Chakraborty</span>*, Shivakumara Palaiahnakote, Umapada Pal</p>
-          <div class="badges">
-            <a class="badge" href="https://arxiv.org/abs/2506.20255" target="_blank" rel="noopener">Paper</a>
-            <a class="badge" href="https://github.com/Ritabrata04/icdar2025-context-driven-str" target="_blank" rel="noopener">Code</a>
-          </div>
+          <p class="pub-links"><a href="https://arxiv.org/abs/2506.20255" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/Ritabrata04/icdar2025-context-driven-str" target="_blank" rel="noopener">Code</a></p>
+          <p class="pub-tldr">Fusing handwriting images with pen-stroke trajectories early, in one shared space, gives state-of-the-art results on IAMOn-DB and VNOn-DB.</p>
         </div>
       </article>
 
       <article class="pub">
-        <div class="pub-figure"><span class="oral-flag">Oral</span><img class="pub-thumb" src="images/papers/icdar2025.png" alt="A Lightweight Context-Driven Training-Free Network for Scene Text Segmentation and Recognition"></div>
+        <figure class="pub-fig"><span class="chips"><span class="chip">ICDAR 2025</span><span class="chip oral">oral</span></span><img class="pub-thumb" src="images/papers/icdar2025.png" alt="A Lightweight Context-Driven Training-Free Network for Scene Text Segmentation and Recognition" loading="lazy"></figure>
         <div>
-          <span class="venue">ICDAR 2025</span>
-          <h3 class="pub-title">A Lightweight Context-Driven Training-Free Network for Scene Text Segmentation and Recognition</h3>
+          <h3 class="pub-title grot"><a href="https://arxiv.org/abs/2503.15639" target="_blank" rel="noopener">A Lightweight Context-Driven Training-Free Network for Scene Text Segmentation and Recognition</a></h3>
           <p class="pub-authors"><span class="me">Ritabrata Chakraborty</span>, Shivakumara Palaiahnakote, Umapada Pal, Cheng-Lin Liu</p>
-          <div class="badges">
-            <a class="badge" href="https://ritabrata04.github.io/Context-driven-STR/" target="_blank" rel="noopener">Website</a>
-            <a class="badge" href="https://arxiv.org/abs/2503.15639" target="_blank" rel="noopener">Paper</a>
-            <a class="badge" href="https://github.com/Ritabrata04/icdar2025-context-driven-str" target="_blank" rel="noopener">Code</a>
-          </div>
+          <p class="pub-links"><a href="https://ritabrata04.github.io/Context-driven-STR/" target="_blank" rel="noopener">Website</a> <a href="https://arxiv.org/abs/2503.15639" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/Ritabrata04/icdar2025-context-driven-str" target="_blank" rel="noopener">Code</a></p>
+          <p class="pub-tldr">A training-free, plug-and-play scene text pipeline that matches the state of the art and skips heavy recognition when it is already confident.</p>
         </div>
       </article>
 
       <article class="pub">
-        <div class="pub-figure"><img class="pub-thumb" src="images/papers/truthlens.png" alt="TruthLens"></div>
+        <figure class="pub-fig"><span class="chips"><span class="chip">ICML Workshop 2025</span></span><img class="pub-thumb" src="images/papers/truthlens.png" alt="TruthLens" loading="lazy"></figure>
         <div>
-          <span class="venue">ICML Workshop 2025</span>
-          <h3 class="pub-title">TruthLens: Training-Free Data Verification for Deepfake Images via VQA-Style Probing</h3>
+          <h3 class="pub-title grot"><a href="https://openreview.net/pdf?id=Eduqrz32U7" target="_blank" rel="noopener">TruthLens: Training-Free Data Verification for Deepfake Images via VQA-Style Probing</a></h3>
           <p class="pub-authors"><span class="me">Ritabrata Chakraborty</span>, Rajatsubhra Chakraborty, Ali Khaleghi Rahimian</p>
-          <div class="badges">
-            <a class="badge" href="https://openreview.net/pdf?id=Eduqrz32U7" target="_blank" rel="noopener">Paper</a>
-          </div>
+          <p class="pub-links"><a href="https://openreview.net/pdf?id=Eduqrz32U7" target="_blank" rel="noopener">Paper</a></p>
+          <p class="pub-tldr">Deepfake detection recast as visual question answering: a VLM describes the artifacts, an LLM reasons over them, and every verdict comes with an explanation.</p>
         </div>
       </article>
 
@@ -564,53 +479,65 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
   </section>
 
   <!-- ===== Experience ===== -->
-  <section class="panel" id="exp" role="tabpanel">
-    <div class="exp-grid">
+  <section class="panel" id="exp" aria-labelledby="h-exp">
+    <h2 class="sec-h" id="h-exp">Experience</h2>
+    <div class="exp-list">
 
-      <div class="exp">
-        <div class="exp-head"><p class="exp-role">Research Intern · <span class="exp-where">University of Manchester</span></p><span class="exp-date">Oct 2025 — now</span></div>
-        <p class="exp-advisor">with Prof. Angelo Cangelosi</p>
+      <article class="exp">
+        <h3 class="exp-where grot">University of Manchester</h3>
+        <p class="exp-date">Oct 2025 – now</p>
+        <p class="exp-role">Research Intern, with Prof. Angelo Cangelosi</p>
         <p class="exp-desc">In-context mechanistic binding for vision-language models: multilingual concept binding and spatial grounding through a causal lens.</p>
-      </div>
+      </article>
 
-      <div class="exp">
-        <div class="exp-head"><p class="exp-role">Research Intern · <span class="exp-where">ISI Kolkata &amp; Salford</span></p><span class="exp-date">Dec 2023 — now</span></div>
-        <p class="exp-advisor">with Prof. Umapada Pal &amp; Prof. Shivakumara Palaiahnakote</p>
-        <p class="exp-desc">Scene text and handwriting recognition, efficient guided segmentation, and cross-dataset object detection benchmarks — leading to oral papers at ICDAR and ACPR 2025.</p>
-      </div>
+      <article class="exp">
+        <h3 class="exp-where grot">ISI Kolkata &amp; Salford</h3>
+        <p class="exp-date">Dec 2023 – now</p>
+        <p class="exp-role">Research Intern, with Prof. Umapada Pal &amp; Prof. Shivakumara Palaiahnakote</p>
+        <p class="exp-desc">Scene text and handwriting recognition, efficient guided segmentation, and cross-dataset object detection benchmarks, leading to oral papers at ICDAR and ACPR 2025.</p>
+      </article>
 
-      <div class="exp">
-        <div class="exp-head"><p class="exp-role">Undergraduate Research Assistant · <span class="exp-where">IIIT Hyderabad</span></p><span class="exp-date">May 2025 — May 2026</span></div>
-        <p class="exp-advisor">with Dr. Makarand Tapaswi · Katha-AI</p>
+      <article class="exp">
+        <h3 class="exp-where grot">IIIT Hyderabad</h3>
+        <p class="exp-date">May 2025 – May 2026</p>
+        <p class="exp-role">Undergraduate Research Assistant, with Dr. Makarand Tapaswi, Katha-AI</p>
         <p class="exp-desc">Audio description for Hindi film with the Reliance AI Speech team; introduced ANDHA-DHUN and studied AD translation through Skopos theory.</p>
-      </div>
+      </article>
 
-      <div class="exp">
-        <div class="exp-head"><p class="exp-role">Resident Researcher · <span class="exp-where">Lossfunk, Bangalore</span></p><span class="exp-date">Jul — Aug 2025</span></div>
-        <p class="exp-advisor">with Paras Chopra · Project Bitvision</p>
+      <article class="exp">
+        <h3 class="exp-where grot">Lossfunk, Bangalore</h3>
+        <p class="exp-date">Jul – Aug 2025</p>
+        <p class="exp-role">Resident Researcher, with Paras Chopra, Project Bitvision</p>
         <p class="exp-desc">Benchmarked 10+ open-source VLMs on QR-code understanding and built CAMBench-QR, a structure-aware benchmark for post-hoc explanations.</p>
-      </div>
+      </article>
 
-      <div class="exp">
-        <div class="exp-head"><p class="exp-role">Research Fellow · <span class="exp-where">IIIT Hyderabad (CVIT)</span></p><span class="exp-date">May — Jul 2024</span></div>
-        <p class="exp-advisor">with Dr. C. V. Jawahar</p>
+      <article class="exp">
+        <h3 class="exp-where grot">IIIT Hyderabad (CVIT)</h3>
+        <p class="exp-date">May – Jul 2024</p>
+        <p class="exp-role">Research Fellow, with Dr. C. V. Jawahar</p>
         <p class="exp-desc">Scene text recognition for Indic languages; built a batch-wise augmentation pipeline that cut image pre-processing time substantially.</p>
-      </div>
+      </article>
 
-      <div class="exp">
-        <div class="exp-head"><p class="exp-role">Research Intern · <span class="exp-where">Purdue University</span></p><span class="exp-date">Jan — May 2024</span></div>
-        <p class="exp-advisor">with Prof. Vaneet Aggarwal</p>
+      <article class="exp">
+        <h3 class="exp-where grot">Purdue University</h3>
+        <p class="exp-date">Jan – May 2024</p>
+        <p class="exp-role">Research Intern, with Prof. Vaneet Aggarwal</p>
         <p class="exp-desc">Reproduced and extended POSNEGDM, a trajectory-based RL model for sepsis treatment, adding Grad-CAM explanations to improve clinical trust.</p>
-      </div>
+      </article>
 
-      <div class="exp">
-        <div class="exp-head"><p class="exp-role">Undergraduate Research Assistant · <span class="exp-where">Manipal University Jaipur</span></p><span class="exp-date">May 2023 — Oct 2024</span></div>
-        <p class="exp-advisor">with Dr. Sandeep Chaurasia</p>
+      <article class="exp">
+        <h3 class="exp-where grot">Manipal University Jaipur</h3>
+        <p class="exp-date">May 2023 – Oct 2024</p>
+        <p class="exp-role">Undergraduate Research Assistant, with Dr. Sandeep Chaurasia</p>
         <p class="exp-desc">Built MANN-MITRA, a multimodal depression-detection framework, and a cyberbullying-assessment tool adopted by MUJ counseling.</p>
-      </div>
+      </article>
+
+      <article class="exp">
+        <h3 class="exp-where grot">Service</h3>
+        <p class="exp-desc">Reviewer for IEEE TIP (2025) and PAKDD 2026. Founder of <a href="https://vlr-muj.github.io/vlr-muj/" target="_blank" rel="noopener">VLR MUJ</a>, Research Head at <a href="https://mujsigai.acm.org/" target="_blank" rel="noopener">ACM SIGAI MUJ</a>.</p>
+      </article>
 
     </div>
-    <p class="service"><b>Service.</b> Reviewer for IEEE TIP (2025) and PAKDD 2026. Founder of <a href="https://vlr-muj.github.io/vlr-muj/" target="_blank" rel="noopener">VLR MUJ</a>, Research Head at <a href="https://mujsigai.acm.org/" target="_blank" rel="noopener">ACM SIGAI MUJ</a>.</p>
   </section>
 
   <div class="foot">© <span id="yr"></span> Ritabrata Chakraborty · built with care</div>
@@ -645,14 +572,22 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
   /* ---- Tabs ---- */
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
   var panels = [].slice.call(document.querySelectorAll('.panel'));
+  /* One page: the bar links jump to sections and follow the scroll. */
+  function mark(id){ tabs.forEach(function(t){ if(t.dataset.tab===id) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); }); }
   function showTab(id){
-    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.tab===id ? 'true':'false'); });
-    panels.forEach(function(p){ p.classList.toggle('active', p.id===id); });
+    var el=document.getElementById(id); if(!el) return;
+    var still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior: still ? 'auto' : 'smooth', block:'start'});
     if(history.replaceState) history.replaceState(null,'','#'+id);
+    mark(id);
   }
-  tabs.forEach(function(t){ t.addEventListener('click', function(){ showTab(t.dataset.tab); }); });
-  var h = (location.hash||'').replace('#','');
-  if(h && document.getElementById(h) && document.getElementById(h).classList.contains('panel')) showTab(h);
+  tabs.forEach(function(t){ t.addEventListener('click', function(e){ e.preventDefault(); showTab(t.dataset.tab); }); });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting) mark(en.target.id); });
+    }, {rootMargin:'-55% 0px -40% 0px'});
+    panels.forEach(function(p){ io.observe(p); });
+  }
 
   /* ---- Portrait: real detections from the photo ---- */
   var p = document.getElementById('portrait'), cap = document.getElementById('capText');
@@ -752,12 +687,12 @@ a:hover{text-decoration:underline; text-underline-offset:3px;}
       .then(function(html){
         var doc=new DOMParser().parseFromString(html,'text/html');
         var items=doc.querySelectorAll('.list .news-item'); if(!items.length) return;
-        var frag=document.createDocumentFragment(), last=null;
+        var frag=document.createDocumentFragment();
         Array.prototype.slice.call(items,0,8).forEach(function(n){
-          var y=n.getAttribute('data-year');
-          if(y&&y!==last){ var d=document.createElement('div'); d.className='yr'; d.textContent=y; frag.appendChild(d); last=y; }
-          var dt=n.querySelector('.news-date'); if(dt) dt.textContent=dt.textContent.trim().slice(0,3);
-          frag.appendChild(document.importNode(n,true));
+          var c=document.importNode(n,true), y=c.getAttribute('data-year')||'';
+          var dt=c.querySelector('.news-date');
+          if(dt){ var p=dt.textContent.replace(',','').trim().split(' '); dt.textContent=p[0].slice(0,3)+' '+(p[1]||y)+','; }
+          frag.appendChild(c);
         });
         host.innerHTML=''; host.appendChild(frag);
       })
